@@ -1,0 +1,107 @@
+/* css/shared.css */
+
+/* scroll reveal */
+.rv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* motif pattern: add new patterned areas to this list */
+body::before,
+.card::before,
+.date::before,
+.pat,
+.pat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("../media/motif_tile.svg") 0 0 / 170px;
+}
+body::before {
+  position: fixed;
+  z-index: -1;
+  opacity: 0.13;
+}
+
+/* border strip */
+.date::after,
+.cer::before,
+.cer::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: url("../media/border_element_h.svg") center / auto 100% repeat-x;
+}
+
+/* section headings */
+.sheet h2,
+.gallery h2,
+.cer h2,
+.rsvp h2 {
+  font-style: italic;
+  color: var(--heading);
+}
+.gallery h2,
+.cer h2 {
+  font-size: clamp(30px, 8vw, 46px);
+}
+
+/* buttons */
+.btn {
+  margin-top: 40px;
+  padding: 14px 38px;
+  background: var(--gold);
+  color: #3a0a14;
+  border: 0;
+  border-radius: 40px;
+  font: 500 14px var(--sans);
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  background: var(--gold2);
+}
+.plq {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: min(260px, 72vw);
+  aspect-ratio: 300 / 78;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 10px #0005);
+  transition: transform 0.3s;
+}
+.plq svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.plq .lbl {
+  position: relative;
+  font: 700 clamp(17px, 4.8vw, 21px) var(--serif);
+  color: #f3cf86;
+  letter-spacing: 0.03em;
+}
+button.plq:hover {
+  transform: translateY(-3px);
+}
+.bump {
+  animation: bump 2.2s ease-in-out infinite;
+}
+@keyframes bump {
+  50% { transform: scale(1.06); }
+}

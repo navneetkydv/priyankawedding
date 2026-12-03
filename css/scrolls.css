@@ -1,0 +1,84 @@
+/* css/scrolls.css */
+.scrolls {
+  display: grid;
+  gap: 60px;
+  justify-items: center;
+  padding: 70px 18px;
+}
+.scroll {
+  position: relative;
+  width: min(92vw, 520px);
+}
+.rod {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 30px;
+}
+.rod img {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: auto;
+  height: 46px;
+}
+.rod i {
+  flex: 1;
+  height: 22px;
+  margin: 0 -2px;
+  background:
+    url("../media/roll-top1.svg") center / 100% 100% no-repeat,
+    linear-gradient(#f0d28a, #a8741f 55%, #6e4812);
+  filter: drop-shadow(0 5px 8px #0004);
+}
+.win {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 2.4s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.scroll.in .win {
+  grid-template-rows: 1fr;
+}
+.sheet {
+  min-height: 0;
+  margin: 0 30px;
+  overflow: hidden;
+  background: linear-gradient(var(--paper2), var(--paper));
+  border-inline: 1px solid #c8963e66;
+}
+.sheet > div {
+  padding: 34px 22px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1.4s 1.2s;
+}
+.scroll.in .sheet > div {
+  opacity: 1;
+}
+.sheet h2 {
+  margin-bottom: 16px;
+  font-size: clamp(28px, 7vw, 38px);
+}
+.rel {
+  display: block;
+  margin-top: 14px;
+  font: 300 12px var(--sans);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.elder {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(19px, 5vw, 23px);
+}
+.orn {
+  margin-top: 20px;
+  color: var(--gold);
+  font-size: 14px;
+}
+.orn img {
+  width: 18px;
+  margin: 0 9px;
+  vertical-align: middle;
+}

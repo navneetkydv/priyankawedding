@@ -1,0 +1,104 @@
+/* css/gate.css */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  perspective: 1600px;
+  cursor: pointer;
+}
+
+/* doors */
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, rgba(240, 210, 138, 0.5) 1.5px, transparent 2.5px) 0 0 / 22px 22px,
+    url("../media/motif_tile.svg") 0 0 / 140px,
+    linear-gradient(160deg, #5c0d24, #3a0716);
+  transition: transform 1.6s cubic-bezier(0.65, 0, 0.25, 1) 0.1s;
+}
+.door--l {
+  left: 0;
+  transform-origin: left center;
+  box-shadow: inset 0 0 70px #0008, inset -5px 0 0 #8a1238;
+}
+.door--r {
+  right: 0;
+  transform-origin: right center;
+  box-shadow: inset 0 0 70px #0008, inset 5px 0 0 #8a1238;
+}
+.gate.open .door--l { transform: rotateY(-112deg); }
+.gate.open .door--r { transform: rotateY(112deg); }
+
+.door img {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+.door .fl {
+  top: -2%;
+  width: min(46vw, 260px);
+}
+.door .el {
+  bottom: 2%;
+  width: min(40vw, 230px);
+}
+.door--l .fl { left: 0; }
+.door--r .fl { right: 0; transform: scaleX(-1); }
+.door--l .el { right: 6%; }
+.door--r .el { left: 6%; transform: scaleX(-1); }
+
+/* invitation card */
+.card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  min-height: min(48svh, 470px);
+  padding: clamp(50px, 9vh, 80px) 9vw;
+  text-align: center;
+  color: var(--bronze);
+  background: url("../media/Wrapper_P.svg") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 14px 30px #0008);
+  transition: transform 1.1s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.9s;
+}
+.card::before {
+  inset: 16px 0;
+  background-position: center;
+  background-size: 160px;
+  opacity: 0.1;
+}
+.card > * {
+  position: relative;
+}
+.gate.open .card {
+  transform: translate(-50%, -190%);
+  opacity: 0;
+}
+
+.mantra {
+  margin-top: 4px;
+  font-family: "Tiro Devanagari Sanskrit", serif;
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 600;
+}
+.guest {
+  margin: 8px 0 2px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 5.4vw, 26px);
+  font-style: italic;
+}
+.note {
+  max-width: 20ch;
+  margin: 8px auto 20px;
+  font: 600 clamp(17px, 4.8vw, 22px) / 1.35 var(--serif);
+}

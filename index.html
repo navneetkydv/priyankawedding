@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="light" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Priyanka & Pushpraj – Wedding Invitation</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Sanskrit&display=swap" />
+  <link rel="preload" as="image" href="media/garden_palace_poster.webp" media="(max-width:820px)" />
+  <link rel="preload" as="image" href="media/mandap_dusk.webp" media="(min-width:821px)" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+
+<body class="locked">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="pe" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" stop-color="#b8863a" />
+        <stop offset=".18" stop-color="#f6e0a0" />
+        <stop offset=".52" stop-color="#b8863a" />
+        <stop offset=".79" stop-color="#f6e0a0" />
+        <stop offset="1" stop-color="#b8863a" />
+      </linearGradient>
+      <symbol id="plq" viewBox="0 0 300 78">
+        <path
+          d="M8 34C6.5 36.5 6 38.5 4 39C6 39.5 6.5 41.5 8 44C9.5 46.5 10 49 12.5 49C12.6667 53.3333 15.8 62 27 62C26.8333 66 28.6 74 37 74H263C271.4 74 273.167 66 273 62C284.2 62 287.333 53.3333 287.5 49C290 49 290.5 46.5 292 44C293.5 41.5 294 39.5 296 39C294 38.5 293.5 36.5 292 34C290.5 31.5 290 29 287.5 29C287.333 24.6667 284.2 16 273 16C273.167 12 271.4 4 263 4H37C28.6 4 26.8333 12 27 16C15.8 16 12.6667 24.6667 12.5 29C10 29 9.5 31.5 8 34Z"
+          fill="#7a0a33" stroke="url(#pe)" stroke-width="3.5" stroke-linejoin="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="gate" id="gate" role="button" tabindex="0" aria-label="Open the invitation">
+    <div class="door door--l">
+      <img class="fl" src="media/floral1.png" alt="" /><img class="el" src="media/elephant.png" alt="" />
+    </div>
+    <div class="door door--r">
+      <img class="fl" src="media/floral1.png" alt="" /><img class="el" src="media/elephant.png" alt="" />
+    </div>
+    <div class="card">
+      <img class="ganesha" src="media/ganesha.svg" alt="" onerror="this.remove()" />
+      <p class="mantra" lang="sa">श्री गणेशाय नमः</p>
+      <p class="guest" id="guest">Mr. Patidar and Family</p>
+      <p class="note">
+        we cordially invite you to grace the auspicious occasion of the
+        marriage of…
+      </p>
+      <span class="plq bump" aria-hidden="true"><svg viewBox="0 0 300 78">
+          <use href="#plq" />
+        </svg><span class="lbl">Tap to open</span></span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <video id="hv" autoplay muted loop playsinline preload="auto" poster="media/garden_palace_poster.webp"
+      aria-hidden="true" tabindex="-1">
+      <source src="media/garden_palace.mp4" type="video/mp4" />
+    </video>
+    <div class="couple">
+      <h1 class="names" id="names"></h1>
+    </div>
+    <div class="cuedown" aria-hidden="true">SCROLL<br />⌄</div>
+    <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60V30c100 20 200 25 300 10s200-30 300-20 200 30 300 20 200-25 300-5v25z" />
+    </svg>
+  </header>
+
+  <section class="scrolls" id="families" aria-label="The families"></section>
+
+  <section class="date" id="date" aria-label="The date">
+    <img class="cor b" src="media/corner.png" alt="" aria-hidden="true" />
+    <img class="eleph l" src="media/elephant.png" alt="" aria-hidden="true" /><img class="eleph r"
+      src="media/elephant.png" alt="" aria-hidden="true" />
+    <img class="lotus" src="media/lotus_bunch.png" alt="" aria-hidden="true" />
+    <div class="plaques" role="group" aria-label="Wedding date">
+      <div class="plaque">
+        <small>Date</small>
+        <div class="dial">
+          <div class="strip" data-d="day"></div>
+        </div>
+      </div>
+      <div class="plaque">
+        <small>Month</small>
+        <div class="dial">
+          <div class="strip" data-d="month"></div>
+        </div>
+      </div>
+      <div class="plaque">
+        <small>Year</small>
+        <div class="dial">
+          <div class="strip" data-d="year"></div>
+        </div>
+      </div>
+    </div>
+    <button class="plq" id="reveal" type="button">
+      <svg viewBox="0 0 300 78">
+        <use href="#plq" />
+      </svg><span class="lbl">Reveal the Date</span>
+    </button>
+    <p class="said" id="said" aria-live="polite"></p>
+  </section>
+
+  <div class="pavilion" aria-hidden="true">
+    <img src="media/pavilion.webp" alt="" loading="lazy" onerror="this.parentNode.remove()" />
+  </div>
+  <section class="gallery" aria-label="Our story in pictures">
+    <img class="gdiv" src="media/divider3.png" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()" />
+    <h2 class="rv">Our Story</h2>
+    <div class="gscroll" id="gscroll">
+      <div class="track" id="track"></div>
+    </div>
+    <p class="hint" id="hint">‹ ‹ ‹ &nbsp; SWIPE &nbsp; › › ›</p>
+  </section>
+
+  <section class="cer" aria-label="Ceremonies">
+    <div class="pat" aria-hidden="true"></div>
+    <h2 class="rv">Ceremonies</h2>
+    <div class="grid" id="cers"></div>
+  </section>
+
+  <section class="scrolls" id="closing" aria-label="Compliments and a note"></section>
+
+  <section class="socials" aria-label="Follow, find and save">
+    <button id="bIg" type="button" aria-label="Instagram">
+      <!-- <img src="media/instagram.webp" alt="" /> -->
+    </button>
+    <button id="bLoc" type="button" aria-label="Ceremony locations">
+      <!-- <img src="media/location.webp" alt="" /> -->
+    </button>
+    <button id="bCal" type="button" aria-label="Add ceremonies to calendar">
+      <!-- <img src="media/calendar.webp" alt="" /> -->
+    </button>
+  </section>
+
+
+
+  <footer class="close">
+  <div class="easel rv">
+    <div class="easel-text">
+      <p class="en">Yadav Family</p>
+      <p>Your presence means the world to us</p>
+      <small>PRIYANKA &amp; PUSHPRAJ</small>
+    </div>
+  </div>
+</footer>
+
+  
+</body>
+<script src="./script.js"></script>
+</html>

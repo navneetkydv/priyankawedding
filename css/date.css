@@ -1,0 +1,96 @@
+/* css/date.css */
+.date {
+  position: relative;
+  padding: 30px 18px 90px;
+  overflow: hidden;
+  text-align: center;
+  color: var(--maroon);
+  background: url("../media/border_element_h.svg") center top / auto 26px repeat-x;
+}
+.date::before {
+  z-index: 0;
+  opacity: 0.1;
+}
+.date::after {
+  bottom: 0;
+  z-index: 1;
+}
+.date > *:not(img) {
+  position: relative;
+  z-index: 1;
+}
+.date h2,
+.cor {
+  display: none;
+}
+.lotus {
+  display: block;
+  width: min(52vw, 230px);
+  margin: 0 auto 6px;
+}
+.eleph {
+  position: absolute;
+  top: clamp(110px, 30vw, 170px);
+  width: min(26vw, 150px);
+}
+.eleph.l { left: 0; }
+.eleph.r { right: 0; transform: scaleX(-1); }
+
+.plaques {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.plaque {
+  position: relative;
+  width: min(27vw, 118px);
+}
+.plaque small {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 1px 14px;
+  background: #f8ecd6;
+  color: var(--maroon);
+  border: 1px solid var(--gold);
+  border-radius: 12px 12px 4px 4px;
+  font: 700 11px var(--serif);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.dial {
+  position: relative;
+  height: var(--h);
+  overflow: hidden;
+  color: var(--crimson);
+  background: url("../media/date_window.svg") center / 100% 100% no-repeat;
+}
+.strip {
+  transition: transform 3.4s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.strip b {
+  display: block;
+  height: var(--h);
+  font: 600 clamp(32px, 9vw, 52px) / var(--h) var(--serif);
+  color: #f6dfa4;
+}
+#reveal {
+  margin-top: 34px;
+}
+.date.done .btn,
+.date.done #reveal {
+  display: none;
+}
+.said {
+  min-height: 1.6em;
+  margin-top: 24px;
+  font: italic 26px var(--serif);
+  color: var(--crimson);
+  opacity: 0;
+  transition: opacity 1.5s 3.2s;
+}
+.said.in {
+  opacity: 1;
+}

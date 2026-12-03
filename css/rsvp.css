@@ -1,0 +1,56 @@
+/* css/rsvp.css */
+.rsvp {
+  max-width: 520px;
+  margin: auto;
+  padding: 90px 18px;
+  text-align: center;
+}
+.rsvp h2 {
+  margin-bottom: 8px;
+  font-size: clamp(30px, 8vw, 44px);
+}
+form {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+  text-align: left;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 300 16px var(--sans);
+}
+.choice {
+  display: flex;
+  gap: 10px;
+}
+.choice label {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.choice input {
+  display: none;
+}
+.choice input:checked + span {
+  font-weight: 500;
+}
+.choice label:has(input:checked) {
+  background: var(--maroon);
+  color: var(--gold2);
+}
+.thanks {
+  display: none;
+  margin-top: 30px;
+  font: italic 28px var(--serif);
+}

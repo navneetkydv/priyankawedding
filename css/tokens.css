@@ -1,0 +1,32 @@
+/* css/tokens.css */
+:root {
+  --maroon: #5a0f22;
+  --crimson: #9b1d2f;
+  --gold: #c8963e;
+  --gold2: #f0d28a;
+  --bronze: #8a5a2b;
+  --plum: #2a0f2e;
+  --paper: #fde7cf;
+  --paper2: #f8dcbb;
+  --ink: #3b1018;
+  --heading: var(--crimson);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Jost", system-ui, sans-serif;
+  --h: 76px; /* date dial height */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1d0c11;
+    --paper2: #2a1118;
+    --ink: #f3e2c4;
+    --heading: var(--gold2);
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #1d0c11;
+  --paper2: #2a1118;
+  --ink: #f3e2c4;
+  --heading: var(--gold2);
+}

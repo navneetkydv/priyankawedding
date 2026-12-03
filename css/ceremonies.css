@@ -1,0 +1,73 @@
+/* css/ceremonies.css */
+.cer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 90px 18px;
+  text-align: center;
+  background: color-mix(in srgb, var(--paper2) 70%, transparent);
+}
+.cer::before { top: 10px; }
+.cer::after { bottom: 10px; }
+.cer > *:not(.pat) {
+  position: relative;
+  z-index: 1;
+}
+.pat {
+  z-index: 0;
+  background-size: 190px;
+  opacity: 0.12;
+}
+.pat::before {
+  opacity: 0.15;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 34px;
+  max-width: 1000px;
+  margin: 44px auto 0;
+}
+.arch {
+  position: relative;
+  padding: 30% 16% 22%;
+  color: #3b1018;
+  background: url("../media/ceremony_card.svg") center / 100% 100% no-repeat;
+  transition: transform 0.5s;
+}
+.arch:hover {
+  transform: translateY(-8px);
+  filter: drop-shadow(0 16px 24px #5a0f2244);
+}
+.art {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 54px;
+  line-height: 1;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  50% { transform: translateY(-7px); }
+}
+.arch h3 {
+  font-size: 30px;
+  font-style: italic;
+  color: var(--crimson);
+}
+.arch .when {
+  margin-top: 8px;
+  font-weight: 400;
+}
+.arch .where {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.arch a {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--crimson);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+}
