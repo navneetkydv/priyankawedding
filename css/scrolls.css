@@ -4,6 +4,8 @@
   gap: 60px;
   justify-items: center;
   padding: 70px 18px;
+  background:
+    url("../media/motif_tile.svg") 0 0 / 140px,
 }
 .scroll {
   position: relative;

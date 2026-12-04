@@ -27,7 +27,9 @@
   padding: 0 16px;
   text-align: center;
   color: var(--crimson);
-  text-shadow: 0 2px 18px #000b, 0 0 3px #0008;
+  text-shadow:
+    0 2px 18px #000b,
+    0 0 3px #0008;
 }
 .ganesha {
   display: block;
@@ -56,7 +58,6 @@
   font-style: italic;
   font-weight: 600;
   line-height: 0.95;
-  
 }
 .names span {
   display: inline-block;
@@ -102,7 +103,9 @@ body.opened .cuedown {
   animation: bob 2s ease-in-out infinite 4s;
 }
 @keyframes bob {
-  50% { transform: translate(-50%, 8px); }
+  50% {
+    transform: translate(-50%, 8px);
+  }
 }
 .wave {
   position: absolute;
@@ -132,4 +135,32 @@ body.opened .cuedown {
     margin: 0 0.3em;
     font-size: 0.55em;
   }
+}
+
+.music {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: 14px;
+  z-index: 20;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(248, 237, 219, 0.92);
+  color: var(--maroon);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px #0004;
+  transition: transform 0.3s;
+}
+.music:hover {
+  transform: scale(1.08);
+}
+img.art {
+  display: block;
+  width: min(78%, 200px);
+  height: auto;
+  margin: 0 auto 10px;
+  animation: none;
 }

@@ -15,19 +15,17 @@
 body::before,
 .card::before,
 .date::before,
-.pat,
-.pat::before {
+.pat {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: url("../media/motif_tile.svg") 0 0 / 170px;
+  background: url("../media/motif_tile.svg") 0 0 / 140px;
 }
-body::before {
-  position: fixed;
-  z-index: -1;
-  opacity: 0.13;
-}
+body::before { position: fixed; z-index: -1; opacity: 0.13; }
+.card::before { opacity: 0.1; }
+.date::before { opacity: 0.1; z-index: 0; }
+.pat { opacity: 0.18; }
 
 /* border strip */
 .date::after,

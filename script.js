@@ -26,63 +26,60 @@ const C = {
   note: "We can’t wait to celebrate this special day with you. Thank you for being part of our journey.",
   ceremonies: [
     {
-      n: "Ring Ceremony",
-      e: "💍",
-      off: -2,
-      t: "19:00",
-      v: "Navapura, Ghazipur",
-    },
-    {
       n: "Mehendi",
       e: "🌿",
+      img: "media/mehendi.webp",
       off: -1,
       t: "11:00",
-      v: "Navapura, Ghazipur",
+      v: "Yadav Residence, Ghazipur",
     },
     {
       n: "Haldi",
       e: "🌼",
+      img: "media/haldi.webp",
       off: -1,
       t: "16:00",
-      v: "Navapura, Ghazipur",
+      v: "Yadav Residence, Ghazipur",
     },
     {
       n: "Sangeet",
       e: "🎶",
+      img: "media/sangeet.webp",
       off: -1,
       t: "19:30",
-      v: "Navapura, Ghazipur",
+      v: "The Grand Palace, Jaipur",
     },
     {
       n: "Vivaah",
       e: "🔥",
+      img: "media/vivaah.webp",
       off: 0,
       t: "20:00",
-      v: "Navapura, Ghazipur",
+      v: "Yadav Residence, Ghazipur",
     },
     {
       n: "Reception",
       e: "🥂",
+      img: "media/reception.webp",
       off: 1,
       t: "20:00",
-      v: "Navapura, Ghazipur",
+      v: "Yadav Residence, Ghazipur",
     },
   ],
   gallery: [
-    ["p", "#howitstarted"],
-    ["l", "#adventures"],
+    ["p", "#howitstarted", "media/img1.jpeg"],
+    ["l", "#adventures","media/img2.jpeg"],
     [
       "s",
       "Some stories begin with grand gestures. Ours started with a simple conversation.",
     ],
-    ["p", "#thelittlethings"],
-    ["l", "#everyday"],
+    ["p", "#thelittlethings", "media/img3.jpeg"],
+    ["l", "#everyday", "media/img4.jpeg"],
     [
       "s",
-      "Friendship grew into something more, and we realized life’s best moments were the ones we shared together.",
+      "Life’s best moments were the ones we shared together.",
     ],
-    ["p", "#foreverbegins"],
-    ["l", "#usforever"],
+   
   ],
 };
 /* ========================================================= */
@@ -131,9 +128,31 @@ const gate = $("#gate"),
   hv = $("#hv");
 hv.play && hv.play().catch(() => {});
 $(".en").textContent = C.guest;
+
+/* music */
+const bgm = $("#bgm"), mb = $("#musicBtn");
+const ICON = {
+  on:  '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M19 5a9 9 0 010 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  off: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+bgm.volume = 0.6;
+const paint = () => {
+  mb.innerHTML = bgm.muted ? ICON.off : ICON.on;
+  mb.setAttribute("aria-label", bgm.muted ? "Unmute music" : "Mute music");
+};
+paint();
+mb.addEventListener("click", () => {
+  bgm.muted = !bgm.muted;
+  if (!bgm.muted && bgm.paused) bgm.play().catch(() => {});
+  paint();
+});
+
+
+
 function openGate() {
   if (gate.classList.contains("open")) return;
   gate.classList.add("open");
+  bgm.play().catch(() => {});
   document.body.classList.add("opened");
   if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
     hv.play().catch(() => {});
@@ -214,13 +233,13 @@ $("#reveal").onclick = () => {
 
 /* gallery */
 $("#track").innerHTML = C.gallery
-  .map(([k, t], i) => {
+  .map(([k, t, img], i) => {
     const hang = [118, 150, 86, 132, 100, 120, 150, 92][i % 8],
       d = `-${(i * 1.3).toFixed(1)}s`;
     const inner =
       k === "s"
         ? `<div class="mat">${esc(t)}</div>`
-        : `<figure class="mat"><div class="ph">Your photo here</div><figcaption class="cap">${esc(t)}</figcaption></figure>`;
+        : `<figure class="mat"><div class="ph">${img ? `<img src="${img}" alt="${esc(t)}" loading="lazy" draggable="false">` : "Your photo here"}</div><figcaption class="cap">${esc(t)}</figcaption></figure>`;
     return `<div class="frame ${k === "l" ? "land" : k === "s" ? "story" : ""}" style="--hang:${hang}px;--d:${d}"><div class="fbody">${inner}</div></div>`;
   })
   .join("");
@@ -258,7 +277,7 @@ $("#cers").innerHTML = C.ceremonies
       [h, m] = c.t.split(":"),
       hh = +h % 12 || 12;
     const q = encodeURIComponent(c.v);
-    return `<article class="arch rv"><span class="art" aria-hidden="true">${c.e}</span><h3>${c.n}</h3><p class="when">${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()].slice(0, 3)} ${d.getFullYear()} · ${hh}:${m} ${+h < 12 ? "AM" : "PM"}</p><p class="where">${c.v}</p><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">VIEW MAP</a></article>`;
+    return `<article class="arch rv">${c.img ? `<img class="art" src="${c.img}" alt="" loading="lazy">` : `<span class="art" aria-hidden="true">${c.e}</span>`}<h3>${c.n}</h3><p class="when">${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()].slice(0, 3)} ${d.getFullYear()} · ${hh}:${m} ${+h < 12 ? "AM" : "PM"}</p><p class="where">${c.v}</p><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">VIEW MAP</a></article>`;
   })
   .join("");
 
@@ -292,7 +311,6 @@ $("#bCal").onclick = () => {
   a.download = "wedding.ics";
   a.click();
 };
-
 
 /* reveal on scroll */
 const io = new IntersectionObserver(

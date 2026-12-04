@@ -69,3 +69,19 @@
   letter-spacing: 0.25em;
   opacity: 0.7;
 }
+
+/* torn paper edge where the garden image begins */
+.close::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  z-index: 2;
+  height: clamp(60px, 9vw, 120px);
+  pointer-events: none;
+  background: url("../media/paper_tear.svg") center top / 100% 100% no-repeat;
+  filter: drop-shadow(0 5px 5px rgba(60, 10, 20, 0.35));
+}
+
+

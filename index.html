@@ -14,6 +14,8 @@
 </head>
 
 <body class="locked">
+  <audio id="bgm" src="media/music.mp3" loop preload="auto"></audio>
+<button class="music" id="musicBtn" type="button" aria-label="Mute music"></button>
   <svg width="0" height="0" style="position: absolute" aria-hidden="true">
     <defs>
       <linearGradient id="pe" x1="1" y1="0" x2="0" y2="0">
@@ -61,9 +63,9 @@
       <h1 class="names" id="names"></h1>
     </div>
     <div class="cuedown" aria-hidden="true">SCROLL<br />⌄</div>
-    <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 60V30c100 20 200 25 300 10s200-30 300-20 200 30 300 20 200-25 300-5v25z" />
-    </svg>
+    <!-- <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      
+    </svg> -->
   </header>
 
   <section class="scrolls" id="families" aria-label="The families"></section>
@@ -115,8 +117,8 @@
 
   <section class="cer" aria-label="Ceremonies">
     <div class="pat" aria-hidden="true"></div>
-    <h2 class="rv">Ceremonies</h2>
-    <div class="grid" id="cers"></div>
+<h2 class="rv" style="color: var(--gold2); font-weight: bold;">Ceremonies</h2>    
+<div class="grid" id="cers"></div>
   </section>
 
   <section class="scrolls" id="closing" aria-label="Compliments and a note"></section>
