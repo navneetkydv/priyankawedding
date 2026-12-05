@@ -98,7 +98,7 @@
   height: clamp(64px, 13svh, 110px);               /* sized by height, so it can't grow the card */
   max-width: 40vw;
   object-fit: contain;
-  margin: -1px auto -28px auto !important;
+  margin: -1px auto -20px auto !important;
 }
 .mantra {
   margin: 0;
