@@ -7,8 +7,8 @@ const C = {
   groomCard: {
     name: "Pushpraj Yadav",
     rel: "Son of",
-    p: ["Shri Ramesh Chandra Sharma", "Smt. Sunita Sharma"],
-    g: ["Late Shri Pandit Brij Mohan Sharma", "Late Smt. Kamla Devi Sharma"],
+    p: ["Shri Ashok Yadav", "Smt. Pushpa Yadav"],
+    g: ["Late Shri Girdhari Yadav", "Late Smt. Moti Devi"],
     gl: "Grandson of",
   },
   brideCard: {
@@ -189,6 +189,22 @@ $("#closing").innerHTML =
   scroll(
     `<h2>A Note From Us</h2><p class="elder" style="font-style:italic;line-height:1.5">${esc(C.note)}</p>`,
   );
+// guest name from query string
+const raw = new URLSearchParams(location.search).get("g");
+if (raw) {
+  const name = raw
+    .replace(/[-_+]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 3)
+    .join(" ")
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .slice(0, 40);
+  if (name) {
+    $("#guest").textContent = name;
+    $(".en").textContent = name;
+  }
+}
 
 /* date reveal */
 const fmt = (o) => {

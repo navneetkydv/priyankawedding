@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fdf3e4" />
+  <title>Create guest links</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font: 16px/1.5 system-ui, sans-serif;
+      width: min(700px, 100%);
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      color: #3b1018;
+      background: #fdf3e4;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 8px;
+    }
+
+    p {
+      margin: 8px 0 18px;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 6px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid #c8963e;
+      border-radius: 8px;
+      font: inherit;
+      color: #3b1018;
+      background: #fff;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid #c8963e;
+      outline-offset: 2px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    button {
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #5a0f22;
+      color: #f0d28a;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(.98);
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    button.alt {
+      background: #25a244;
+      color: #fff;
+    }
+
+    button.secondary {
+      background: #e9d7b9;
+      color: #5a0f22;
+    }
+
+    .domain-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .domain-row input {
+      flex: 1;
+    }
+
+    .domain-row button {
+      flex-shrink: 0;
+    }
+
+    .hint {
+      color: #7a5a3a;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    #go {
+      width: 100%;
+      margin: 12px 0;
+      min-height: 48px;
+    }
+
+    #out {
+      margin-top: 20px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid #e3cba4;
+    }
+
+    .guest-info {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+
+    .guest-info b {
+      display: block;
+      font-size: 16px;
+    }
+
+    .guest-info small {
+      display: block;
+      color: #7a5a3a;
+      overflow-wrap: anywhere;
+      margin-top: 3px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .actions button {
+      flex: 1 1 auto;
+    }
+
+    .warn {
+      width: 100%;
+      color: #b00020;
+      font-size: 13px;
+    }
+
+    .empty {
+      color: #7a5a3a;
+      padding: 16px 0;
+    }
+
+    @media (min-width: 560px) {
+      .row {
+        flex-wrap: nowrap;
+      }
+
+      .guest-info {
+        flex: 1 1 auto;
+      }
+
+      .actions {
+        width: auto;
+        flex-shrink: 0;
+      }
+
+      .actions button {
+        flex: 0 0 auto;
+      }
+    }
+
+    @media (max-width: 380px) {
+      body {
+        padding: 18px 12px 32px;
+      }
+
+      .domain-row {
+        flex-direction: column;
+      }
+
+      .domain-row button {
+        width: 100%;
+      }
+
+      .actions button {
+        flex-basis: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Create guest links</h1>
+  <label for="base">Your invitation address</label>
+
+  <div class="domain-row">
+    <input
+      id="base"
+      type="url"
+      value="https://priyankapushpraj.xyz/"
+    />
+    <button type="button" class="secondary" id="copyBase">
+      Copy base URL
+    </button>
+  </div>
+
+  <label for="list">
+    Guest names. Optional phone after a comma
+  </label>
+
+  <textarea
+    id="list"
+    placeholder="name , 9876543210"
+  ></textarea>
+
+  <label for="msg">name and links are automatically filled</label>
+
+  <textarea id="msg">🙏 Namaste {name} 🙏
+With the blessings of our elders, we invite you to the wedding of *Priyanka & Pushpraj*.
+{link}
+– Yadav Family</textarea>
+
+  <button type="button" id="go">Make links</button>
+
+  <div id="out"></div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+
+    async function copyText(text, button, original) {
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied ✓";
+
+        setTimeout(() => {
+          button.textContent = original;
+        }, 1500);
+      } catch {
+        button.textContent = "Copy failed";
+
+        setTimeout(() => {
+          button.textContent = original;
+        }, 1500);
+      }
+    }
+
+    // Copy original domain without guest customisation
+    $("#copyBase").onclick = () => {
+      const base = $("#base").value.trim();
+
+      if (!base) return;
+
+      copyText(base, $("#copyBase"), "Copy base URL");
+    };
+
+    $("#go").onclick = () => {
+      let base = $("#base").value.trim();
+
+      if (!base) {
+        alert("Please enter your invitation address.");
+        return;
+      }
+
+      try {
+        const url = new URL(base);
+        if (!["https:", "http:"].includes(url.protocol)) {
+          throw new Error();
+        }
+
+        // Remove existing query/hash and normalize trailing slash
+        url.search = "";
+        url.hash = "";
+        url.pathname = url.pathname.replace(/\/?$/, "/");
+        base = url.toString();
+      } catch {
+        alert("Please enter a valid invitation URL.");
+        return;
+      }
+
+      const output = $("#out");
+      output.innerHTML = "";
+
+      const guests = $("#list").value
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      if (!guests.length) {
+        output.innerHTML = '<p class="empty">Enter at least one guest name.</p>';
+        return;
+      }
+
+      guests.forEach((line) => {
+        const [raw, ph = ""] = line.split(",").map((x) => x.trim());
+
+        const words = raw
+          .toLowerCase()
+          .normalize("NFKD")
+          .replace(/[^a-z0-9\s-]/g, " ")
+          .split(/\s+/)
+          .filter(Boolean);
+
+        if (!words.length) return;
+
+        const cut = words.length > 3;
+        const w = words.slice(0, 3);
+
+        const name = w
+          .map((x) => x[0].toUpperCase() + x.slice(1))
+          .join(" ");
+
+        const link = base + "?g=" + w.join("-");
+
+        const message = $("#msg").value
+          .replaceAll("{name}", name)
+          .replaceAll("{link}", link);
+
+        let num = ph.replace(/\D/g, "");
+
+        if (num.length === 10) num = "91" + num;
+
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const info = document.createElement("div");
+        info.className = "guest-info";
+
+        const b = document.createElement("b");
+        b.textContent = name;
+
+        const sm = document.createElement("small");
+        sm.textContent = link;
+
+        info.append(b, sm);
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        // Copy customized link
+        const copyLink = document.createElement("button");
+        copyLink.className = "secondary";
+        copyLink.textContent = "Copy link";
+        copyLink.onclick = () =>
+          copyText(link, copyLink, "Copy link");
+
+        // Copy personalized message
+        const copyMessage = document.createElement("button");
+        copyMessage.textContent = "Copy message";
+        copyMessage.onclick = () =>
+          copyText(message, copyMessage, "Copy message");
+
+        // Open WhatsApp
+        const whatsapp = document.createElement("button");
+        whatsapp.className = "alt";
+        whatsapp.textContent = "WhatsApp";
+        whatsapp.disabled = !num;
+
+        whatsapp.onclick = () => {
+          window.open(
+            "https://wa.me/" + num + "?text=" +
+            encodeURIComponent(message),
+            "_blank",
+            "noopener,noreferrer"
+          );
+        };
+
+        actions.append(copyLink, copyMessage, whatsapp);
+        row.append(info, actions);
+
+        if (cut) {
+          const warning = document.createElement("div");
+          warning.className = "warn";
+          warning.textContent =
+            "Name had more than 3 words, shortened.";
+          row.append(warning);
+        }
+
+        output.append(row);
+      });
+    };
+  </script>
+</body>

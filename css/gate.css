@@ -86,19 +86,40 @@
 }
 
 .mantra {
-  margin-top: 4px;
+  margin-top: 1px;
   font-family: "Tiro Devanagari Sanskrit", serif;
   font-size: clamp(22px, 6vw, 30px);
   font-weight: 600;
 }
+.ganesha{
+  width: min(40vw, 200px);
+
+}
 .guest {
-  margin: 8px 0 2px;
+  margin: 2px 0 2px;
   font-family: var(--serif);
   font-size: clamp(20px, 5.4vw, 26px);
   font-style: italic;
 }
 .note {
-  max-width: 20ch;
-  margin: 8px auto 20px;
+  max-width: 25ch;
+  margin: 4px auto 20px;
   font: 600 clamp(17px, 4.8vw, 22px) / 1.35 var(--serif);
+}
+
+/* for blue default selection on mobile device */
+.gate,
+.gate * {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.gate:focus,
+.gate:focus-visible {
+  outline: none;
+}
+.gate img {
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
