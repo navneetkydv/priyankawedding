@@ -24,48 +24,39 @@ const C = {
     "Smt. Preeti & Shri Awadh Bihari (Bua-fufa)",
   ],
   note: "We can’t wait to celebrate this special day with you. Thank you for being part of our journey.",
-  ceremonies: [
-    {
-      n: "Mehendi",
-      e: "🌿",
-      img: "media/mehendi.webp",
-      off: -1,
-      t: "11:00",
-      v: "Yadav Residence, Ghazipur",
-    },
-    {
-      n: "Haldi",
-      e: "🌼",
-      img: "media/haldi.webp",
-      off: -1,
-      t: "16:00",
-      v: "Yadav Residence, Ghazipur",
-    },
-    {
-      n: "Sangeet",
-      e: "🎶",
-      img: "media/sangeet.webp",
-      off: -1,
-      t: "19:30",
-      v: "The Grand Palace, Jaipur",
-    },
-    {
-      n: "Vivaah",
-      e: "🔥",
-      img: "media/vivaah.webp",
-      off: 0,
-      t: "20:00",
-      v: "Yadav Residence, Ghazipur",
-    },
-    {
-      n: "Reception",
-      e: "🥂",
-      img: "media/reception.webp",
-      off: 1,
-      t: "20:00",
-      v: "Yadav Residence, Ghazipur",
-    },
-  ],
+  
+ceremonies: [
+  {
+    n: "Haldi",
+    e: "🌼",
+    img: "media/haldi.webp",
+    off: -4,
+    t: "16:00",
+    v: "Yadav Residence, Ghazipur",
+    map: "https://maps.app.goo.gl/wRXKK1s7e1iQoW958",
+  },
+  {
+    n: "Mehndi",
+    e: "🌿",
+    img: "media/mehendi.webp",
+    off: -1,
+    t: "11:00",
+    v: "Yadav Residence, Ghazipur",
+    map: "https://maps.app.goo.gl/wRXKK1s7e1iQoW958",
+  },
+
+  {
+    n: "Vivaah",
+    e: "🔥",
+    img: "media/vivaah.webp",
+    off: 0,
+    t: "20:00",
+    v: "Yadav Residence, Ghazipur",
+    map: "https://maps.app.goo.gl/wRXKK1s7e1iQoW958",
+  },
+
+],
+
   gallery: [
     ["p", "#howitstarted", "media/img1.jpeg"],
     ["l", "#adventures","media/img2.jpeg"],
@@ -292,8 +283,8 @@ $("#cers").innerHTML = C.ceremonies
     const d = fmt(c.off),
       [h, m] = c.t.split(":"),
       hh = +h % 12 || 12;
-    const q = encodeURIComponent(c.v);
-    return `<article class="arch rv">${c.img ? `<img class="art" src="${c.img}" alt="" loading="lazy">` : `<span class="art" aria-hidden="true">${c.e}</span>`}<h3>${c.n}</h3><p class="when">${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()].slice(0, 3)} ${d.getFullYear()} · ${hh}:${m} ${+h < 12 ? "AM" : "PM"}</p><p class="where">${c.v}</p><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">VIEW MAP</a></article>`;
+    const q = c.map || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.v)}`;
+    return `<article class="arch rv">${c.img ? `<img class="art" src="${c.img}" alt="" loading="lazy">` : `<span class="art" aria-hidden="true">${c.e}</span>`}<h3>${c.n}</h3><p class="when">${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()].slice(0, 3)} ${d.getFullYear()} · ${hh}:${m} ${+h < 12 ? "AM" : "PM"}</p><p class="where">${c.v}</p><a href="${q}" target="_blank" rel="noopener">VIEW MAP</a></article>`;
   })
   .join("");
 
