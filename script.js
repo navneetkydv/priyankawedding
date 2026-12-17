@@ -51,7 +51,7 @@ ceremonies: [
     img: "media/vivaah.webp",
     off: 0,
     t: "20:00",
-    v: "Yadav Residence, Ghazipur",
+    v: "Smriti Madhur milan vatika & marriage hall, Ghazipur",
     map: "https://maps.app.goo.gl/Z1AfLFDPkEDpMiJV7?g_st=aw",
   },
 
