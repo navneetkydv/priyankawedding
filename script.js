@@ -52,7 +52,7 @@ ceremonies: [
     off: 0,
     t: "20:00",
     v: "Yadav Residence, Ghazipur",
-    map: "https://maps.app.goo.gl/wRXKK1s7e1iQoW958",
+    map: "https://maps.app.goo.gl/Z1AfLFDPkEDpMiJV7?g_st=aw",
   },
 
 ],
